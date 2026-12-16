@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  --text-display: clamp(3.25rem, 8.125vw, 6.5rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.055em;
+  --text-display--font-weight: 500;
+
+  --text-project: clamp(1.5rem, calc(1rem + 1.25vw), 2rem);
+  --text-project--line-height: 1.16;
+  --text-project--letter-spacing: -0.03em;
+  --text-project--font-weight: 600;
+
+  --text-case-heading: clamp(1.375rem, calc(1.025rem + 0.95vw), 1.875rem);
+  --text-case-heading--line-height: 1.22;
+  --text-case-heading--letter-spacing: -0.025em;
+  --text-case-heading--font-weight: 600;
+
+  --text-subtitle: clamp(1rem, calc(0.9rem + 0.3vw), 1.125rem);
+  --text-subtitle--line-height: 1.5;
+  --text-subtitle--font-weight: 500;
+
+  --text-intro: clamp(1rem, calc(0.9rem + 0.3vw), 1.125rem);
+  --text-intro--line-height: 1.6;
+  --text-intro--font-weight: 400;
+
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.65;
+  --text-copy--font-weight: 400;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 600;
+
+  --text-nav: 0.875rem;
+  --text-nav--line-height: 1.4;
+  --text-nav--letter-spacing: 0.05em;
+  --text-nav--font-weight: 600;
+
+  --text-action: 0.8125rem;
+  --text-action--line-height: 1.4;
+  --text-action--letter-spacing: 0.065em;
+  --text-action--font-weight: 600;
+
+  --text-secondary: 0.8125rem;
+  --text-secondary--line-height: 1.5;
+  --text-secondary--font-weight: 400;
+
+  --color-ground: #0D0B12;
+  --color-surface: #17131F;
+  --color-panel: #211A2B;
+  --color-ink: #F5F1FA;
+  --color-ink-soft: #B8AFC4;
+  --color-muted: #857B91;
+  --color-accent: #B58AE8;
+  --color-accent-light: #C9A9F2;
+  --color-border: #332A3D;
+  --color-accent-dim: #30213F;
+}
+
+@keyframes tool-rail {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --color-accent-ink: var(--color-accent);
+  --color-accent-ink-hover: var(--color-accent-light);
+  --color-on-accent: var(--color-ground);
+  --color-muted-ink: var(--color-muted);
+  --hero-media-ink: #F5F1FA;
+  --hero-media-shadow: #0D0B12;
+  --hero-media-edge: rgb(8 6 14 / 58%);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ground: #F7F5F1;
+  --color-surface: #FFFFFF;
+  --color-panel: #F0ECF3;
+  --color-ink: #29242F;
+  --color-ink-soft: #625B68;
+  --color-muted: #817888;
+  --color-accent: #8565A5;
+  --color-accent-light: #70518F;
+  --color-border: #E5DFE9;
+  --color-accent-dim: #EEE7F5;
+
+  /* Keep text legible using the supplied colors rather than tinting them. */
+  --color-accent-ink: var(--color-accent-light);
+  --color-accent-ink-hover: var(--color-ink);
+  --color-on-accent: var(--color-surface);
+  --color-muted-ink: var(--color-ink-soft);
+  --hero-media-ink: var(--color-surface);
+  --hero-media-shadow: var(--color-ink);
+  --hero-media-edge: color-mix(in srgb, var(--color-ground) 58%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
